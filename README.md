@@ -181,6 +181,15 @@ per-user hourly message cap (`RATE_LIMIT_PER_HOUR`).
 writes, renames and deletes; CSRF; escaping; and the conversation-memory and
 streaming behaviour.
 
+The test runner is not in `requirements.txt`, because the deployed app does not
+need it. Install it once:
+
+```bash
+pip install pytest
+```
+
+Then start a throwaway Postgres and run the tests:
+
 ```bash
 docker run -d --name cortexone-pg -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=cortexone -p 55432:5432 postgres:16-alpine
 ```
