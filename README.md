@@ -198,7 +198,8 @@ docker run -d --name cortexone-pg -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=co
 TEST_DATABASE_URL=postgresql://postgres:devpass@localhost:55432/cortexone python -m pytest tests -q
 ```
 
-Tests use their own database and drop the tables between runs — do not point
+If you see 3 passed, 29 errors with Connection refused, Postgres is not running. Start the container above and run the tests again. 
+Tests use their own database and drop the tables between runs — do not point 
 `TEST_DATABASE_URL` at anything you care about.
 
 ---
