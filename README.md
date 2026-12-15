@@ -7,9 +7,8 @@ Every conversation belongs to an account. Nobody can read anybody else's.
 
 **Live:** <https://cortex-one-three.vercel.app>
 
-It opens on a sign-in page, and that is the point — there is no anonymous view,
-because there is nothing that can be shown without knowing whose conversation it
-is. Create an account to try it; you will see only your own chats.
+It opens on a public landing page that shows no user data. Everything past it
+needs an account. Create one to try it; you will see only your own chats.
 
 ---
 
@@ -182,6 +181,15 @@ per-user hourly message cap (`RATE_LIMIT_PER_HOUR`).
 writes, renames and deletes; CSRF; escaping; and the conversation-memory and
 streaming behaviour.
 
+The test runner is not in `requirements.txt`, because the deployed app does not
+need it. Install it once:
+
+```bash
+pip install pytest
+```
+
+Then start a throwaway Postgres and run the tests:
+
 ```bash
 docker run -d --name cortexone-pg -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=cortexone -p 55432:5432 postgres:16-alpine
 ```
@@ -190,7 +198,8 @@ docker run -d --name cortexone-pg -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=co
 TEST_DATABASE_URL=postgresql://postgres:devpass@localhost:55432/cortexone python -m pytest tests -q
 ```
 
-Tests use their own database and drop the tables between runs — do not point
+If you see 3 passed, 29 errors with Connection refused, Postgres is not running. Start the container above and run the tests again. 
+Tests use their own database and drop the tables between runs — do not point 
 `TEST_DATABASE_URL` at anything you care about.
 
 ---
