@@ -12,22 +12,6 @@ needs an account. Create one to try it; you will see only your own chats.
 
 ---
 
-## ⚠️ Read this first if you ran the old version
-
-The previous build had two problems that need action, not just a code change:
-
-1. **Rotate your OpenAI key.** *(Done — rotated 9 Aug 2026.)* The old `app.py` ran
-   `print("Loaded API Key:", os.getenv("OPENAI_API_KEY"))` on every boot, which
-   wrote the full key into Render's log stream. The key was never committed to
-   git — the whole history was scanned and it is clean — but assume anything in
-   those logs is exposed. Generate a new key and delete the old one.
-2. **Every visitor could read every conversation.** There were no accounts, and
-   the sidebar query had no owner filter, so `/chat_ui` listed all sessions in
-   the database to anyone who opened the site and `/session/<id>` served any of
-   them. If the Render deployment was public, treat everything in it as public.
-
----
-
 ## ✨ What it does
 
 - Email + password accounts; conversations are private to the account that owns them
@@ -239,6 +223,22 @@ tests/                    Security and behaviour tests
 | `RATE_LIMIT_PER_HOUR` | `120` | Per user; `0` disables |
 | `DB_POOL_MAX` | `5` | Connections per warm instance |
 | `FLASK_ENV` | `production` | `development` relaxes cookie security for local HTTP |
+
+---
+
+## ⚠️ If you ran the old version
+
+The previous build had two problems that need action, not just a code change:
+
+1. **Rotate your OpenAI key.** *(Done — rotated 9 Aug 2026.)* The old `app.py` ran
+   `print("Loaded API Key:", os.getenv("OPENAI_API_KEY"))` on every boot, which
+   wrote the full key into Render's log stream. The key was never committed to
+   git — the whole history was scanned and it is clean — but assume anything in
+   those logs is exposed. Generate a new key and delete the old one.
+2. **Every visitor could read every conversation.** There were no accounts, and
+   the sidebar query had no owner filter, so `/chat_ui` listed all sessions in
+   the database to anyone who opened the site and `/session/<id>` served any of
+   them. If the Render deployment was public, treat everything in it as public.
 
 ---
 
